@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState } from "react";
+import { submitLead, type LeadFormState } from "@/app/actions/leads";
+
+const initialState: LeadFormState = { success: false };
 
 export default function LeadFormSection() {
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: 실제 제출 로직 연결
-    setSubmitted(true);
-  };
+  const [state, formAction, isPending] = useActionState(submitLead, initialState);
 
   return (
     <section id="form" className="py-24 bg-gradient-to-br from-blue-600 to-indigo-700">
@@ -42,7 +39,7 @@ export default function LeadFormSection() {
 
           {/* 오른쪽 폼 */}
           <div className="bg-white rounded-2xl p-8 shadow-2xl">
-            {submitted ? (
+            {state.success ? (
               <div className="text-center py-8">
                 <div className="text-5xl mb-4">🎉</div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">신청이 완료되었습니다!</h3>
@@ -54,13 +51,14 @@ export default function LeadFormSection() {
             ) : (
               <>
                 <h3 className="text-xl font-bold text-gray-900 mb-6">무료 상담 신청</h3>
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form action={formAction} className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       이름 <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
+                      name="name"
                       required
                       placeholder="홍길동"
                       className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
@@ -72,6 +70,7 @@ export default function LeadFormSection() {
                     </label>
                     <input
                       type="tel"
+                      name="phone"
                       required
                       placeholder="010-0000-0000"
                       className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
@@ -83,6 +82,7 @@ export default function LeadFormSection() {
                     </label>
                     <input
                       type="email"
+                      name="email"
                       required
                       placeholder="hello@example.com"
                       className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
@@ -92,7 +92,10 @@ export default function LeadFormSection() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       관심 과정
                     </label>
-                    <select className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-gray-500">
+                    <select
+                      name="courseInterest"
+                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-gray-500"
+                    >
                       <option value="">선택해주세요</option>
                       <option>프론트엔드 개발</option>
                       <option>AI 활용 실무</option>
@@ -106,16 +109,23 @@ export default function LeadFormSection() {
                       문의사항
                     </label>
                     <textarea
+                      name="message"
                       rows={3}
                       placeholder="궁금한 점이나 상황을 자유롭게 적어주세요."
                       className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
                     />
                   </div>
+
+                  {state.error && (
+                    <p className="text-sm text-red-500">{state.error}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition-colors"
+                    disabled={isPending}
+                    className="w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    무료 상담 신청하기
+                    {isPending ? "신청 중..." : "무료 상담 신청하기"}
                   </button>
                   <p className="text-center text-xs text-gray-400">
                     개인정보는 상담 목적으로만 사용되며 제3자에게 제공되지 않습니다.
