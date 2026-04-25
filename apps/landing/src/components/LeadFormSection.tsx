@@ -24,6 +24,7 @@ export default function LeadFormSection() {
       name: data.get("name"),
       phone: data.get("phone"),
       email: data.get("email"),
+      jobTitle: data.get("jobTitle"),
       courseInterest: data.get("courseInterest"),
       message: data.get("message"),
     });
@@ -106,6 +107,17 @@ export default function LeadFormSection() {
                       name="email"
                       required
                       placeholder="hello@example.com"
+                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      직무
+                    </label>
+                    <input
+                      type="text"
+                      name="jobTitle"
+                      placeholder="예) 직장인, 대학생, 취업준비생"
                       className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                     />
                   </div>

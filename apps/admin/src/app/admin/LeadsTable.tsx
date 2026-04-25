@@ -35,6 +35,7 @@ export default function LeadsTable({ leads }: { leads: Lead[] }) {
                   "이름",
                   "연락처",
                   "이메일",
+                  "직무",
                   "관심 과정",
                   "문의사항",
                   "신청일",
@@ -54,7 +55,7 @@ export default function LeadsTable({ leads }: { leads: Lead[] }) {
               {leads.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={9}
+                    colSpan={10}
                     className="px-4 py-12 text-center text-gray-400"
                   >
                     아직 신청 내역이 없습니다.
@@ -72,6 +73,9 @@ export default function LeadsTable({ leads }: { leads: Lead[] }) {
                     </td>
                     <td className="px-4 py-3 text-gray-600">{lead.phone}</td>
                     <td className="px-4 py-3 text-gray-600">{lead.email}</td>
+                    <td className="px-4 py-3 text-gray-600">
+                      {lead.jobTitle ?? "-"}
+                    </td>
                     <td className="px-4 py-3 text-gray-600">
                       {lead.courseInterest ?? "-"}
                     </td>

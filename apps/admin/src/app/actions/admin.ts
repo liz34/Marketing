@@ -11,6 +11,7 @@ export async function updateLead(formData: FormData) {
   const name = formData.get("name") as string;
   const phone = formData.get("phone") as string;
   const email = formData.get("email") as string;
+  const jobTitle = (formData.get("jobTitle") as string) || null;
   const courseInterest = (formData.get("courseInterest") as string) || null;
   const message = (formData.get("message") as string) || null;
 
@@ -18,7 +19,7 @@ export async function updateLead(formData: FormData) {
 
   await db
     .update(leads)
-    .set({ name, phone, email, courseInterest, message })
+    .set({ name, phone, email, jobTitle, courseInterest, message })
     .where(eq(leads.id, id));
 
   redirect("/admin");

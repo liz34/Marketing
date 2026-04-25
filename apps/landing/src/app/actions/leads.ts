@@ -14,10 +14,11 @@ export async function submitLead(
   const name = formData.get("name") as string;
   const phone = formData.get("phone") as string;
   const email = formData.get("email") as string;
+  const jobTitle = formData.get("jobTitle") as string | null;
   const courseInterest = formData.get("courseInterest") as string | null;
   const message = formData.get("message") as string | null;
 
-  console.log("[submitLead] 📥 수신된 데이터", { name, phone, email, courseInterest, message });
+  console.log("[submitLead] 📥 수신된 데이터", { name, phone, email, jobTitle, courseInterest, message });
 
   if (!name || !phone || !email) {
     console.log("[submitLead] ⚠️ 유효성 검사 실패 - 필수 항목 누락");
@@ -30,6 +31,7 @@ export async function submitLead(
       name,
       phone,
       email,
+      jobTitle: jobTitle || null,
       courseInterest: courseInterest || null,
       message: message || null,
     });
