@@ -1,12 +1,33 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { submitLead, type LeadFormState } from "@/app/actions/leads";
 
 const initialState: LeadFormState = { success: false };
 
 export default function LeadFormSection() {
   const [state, formAction, isPending] = useActionState(submitLead, initialState);
+
+  useEffect(() => {
+    if (state === initialState) return;
+    if (state.success) {
+      console.log("[LeadForm] ✅ 제출 성공", state);
+    } else if (state.error) {
+      console.log("[LeadForm] ❌ 제출 실패", state);
+    }
+  }, [state]);
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    console.log("[LeadForm] 📤 폼 제출 시작", {
+      name: data.get("name"),
+      phone: data.get("phone"),
+      email: data.get("email"),
+      courseInterest: data.get("courseInterest"),
+      message: data.get("message"),
+    });
+  }
 
   return (
     <section id="form" className="py-24 bg-gradient-to-br from-blue-600 to-indigo-700">
@@ -51,7 +72,7 @@ export default function LeadFormSection() {
             ) : (
               <>
                 <h3 className="text-xl font-bold text-gray-900 mb-6">무료 상담 신청</h3>
-                <form action={formAction} className="space-y-4">
+                <form action={formAction} onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       이름 <span className="text-red-500">*</span>
